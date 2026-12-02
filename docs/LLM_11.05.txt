@@ -1,0 +1,2 @@
+seq2seq에서 사용한 LSTM 모델은 cell과 hidden state를 사용한다.
+GRU 모델은 Update, Reset gate를 사용하고, Cell state없이 hidden state 하나만 관리한다.

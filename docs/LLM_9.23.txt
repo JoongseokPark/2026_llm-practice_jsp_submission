@@ -1,0 +1,30 @@
+LSTM
+
+RNN에서 언어를 문맥을 포함해 기계에 저장하는 데에 성공,
+하지만 RNN은 기억은 하지만 초기 기억에 대해 h_t-1 형식에 의존하여 h_t-n이 커짐에 따라 기억하는 양이 매우 감소하는 문제가 있다. 이 정보 손실은 W가 [값, 값,...,값] 형태로 이전 h에 dot product하여 나타난다.
+
+이때 RNN에서 h_t-1을 차등적으로 기억하기 위해 게이트를 추가한 것이 LSTM이다.
+LSTM은 중요도에 따라 기억이 오래되었더라도 중요하다면 여전히 값이 소실되지 않고 남아있도록 한다.
+LSTM cell에는 망각, 입력, 출력 게이트가 있다.
+
+ChainRule : RNN에서 이전 스텝의 기억이 스텝을 거치며 희미해지는 이유
+
+LSTM = Long Short Term Memory, 여전히 입력 -> hidden state ->  출력 -> Y_hat 형태이다.
+Cell state
+- Xt = [HSt-1, xt] (이전 hidden state와 입력을 이어붙인 것) <- cell 안의 각 게이트에는 같은 Xt 값이 입력된다.
+- Forget Gate = 게이트의 가중치 Wf와 Xt의 행렬곱에 bf를 더한 결과를 signomoid() 에 입력한 결과가 게이트 출력이다.
+- Candidate Gate = 입력데이터의 극성을 보존하고 -1~1범위로 정규화, tanh()
+- Input Gate = 현재의 입력 중 기억할 부분을 남김, signomoid()
+- Output Gate = 입력 중 기억할 부분을 남김
+- tanh(CSt)
+- Zt
+- softmax -> y_hat
+
+계산 기호에 따른 의미
+원 안의 점 = 앞 벡터의 뒤에 뒤 벡터를 이어붙이기
+원 안의 가위표 = 행렬 안 같은 위치의 값을 곱함.
+
+RNN은 모델 다이어그램이 직선적인 형태였지만 LSTM은 다이어그램이 회로도처럼 바뀜.
+다이어그램 상 윗줄이 장기기억(LSTM에서 추가된 Cell State값 전달 경로), 아랫줄이 단기기억(RNN에서부터 있던 Hidden state 경로)
+※ 인공지능에서 모델 = 수식이다.
+Forget Gate = sig(wx + b) -> forget gate의 모델

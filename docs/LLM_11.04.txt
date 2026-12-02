@@ -1,0 +1,28 @@
+LLM, 디코더 기반 트랜스포머
+
+문맥 길이 또는 context window : 모델이 한번에 처리할 수 있는 최대 길이
+
+GPT 아키텍쳐 : 디코더 기반, 디코더 부분만 사용한다.
+
+인코더와 디코더의 분리된 형식을 합쳐 하나의 디코더가 그 역할을 할 수 있게 만들었다. 그리고 여러 디코더 층을 모델이 가진다.
+
+입력 블록 -> 디코더 블록 X N -> 정규화 -> 선형계층 -> Softmax -> next token possibility
+
+입력 블록 : 입력 토큰 시퀀스 + 입력 임베딩 + 위치 인코딩
+
+※ 트랜스포머는 입력 토큰에 위치 인코딩을 더한다.
+
+디코더 블록 : Pre-normalization + Masked Multi-head Self Attention + Residual Connection, Add + Layer Norm+ Position wise FFN(2 Linear + GELU) + Residual Connection, Add
+
+AutoRegressive Next Token Prediction
+- 자기회귀 언어 모델링, GPT 모델이 단어를 하나씩 생성하는 것 처럼 보이는 이유이다.
+- 입력이 '한국의 수도는?' 일때 '서울'이 나올 확률 = P(한국의, 수도는, 서울) = P(한국의) X P(수도는 | 한국의) ... X P(서울 | 이전 모든 토큰
+- 베이지안 기반 수식이라고 함. 나이브 베이지안 또한 베이지안 개념에서 다른 것을 추가하지 않은 상태의 베이지안이라고 함.
+
+트랜스포머와 GPT의 차이 : 디코더 기반인 것, 인코더 셀프 어텐션, 크로스 어텐션이 사용되지 않은 것, Norm이 Post인가 Pre인가(GPT1은 Post), 트랜스포머는 입력 시퀀스 -> 출력 시퀀스이지만, GPT는 이전 토큰 -> 다음 토큰
+
+Multi-head Attention은 병렬로 계산 가능한 연산이다. 다음 블럭은 미리 계산할 수 없지만, 한 블럭 안의 각 헤드는 병렬로 계산 가능하다.
+
+GPT1~5의 각 공개년도, Layer 수, context 한도, 키 Innovation 표로 GPT 부분 끝
+
+Phi-3은 MS의 소형 언어모델

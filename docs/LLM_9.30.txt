@@ -1,0 +1,25 @@
+LSTM 복습
+Forget gate는 이전 hidden State와 Input에서 필요 없는(0이 된) 값을 장기 기억인 Cell state에서 줄이도록 한다.
+Input gate와 Candidate gate의 차이
+-> Input gate는 hidden state + input에서 어떤 값이 기억될 지 결정한다.
+-> Candidate gate는 같은 입력에 대해 값들이 어떤 방향성을 가지는지 결정한다.
+-> 즉 It X Ct의 결과는 hidden state + input에 대해 '어떤 값'을 '어느 정도' 기억할지 결정하는 과정이다.
+
+Attention
+- LSTM의 Cell + hidden State는 여전히 Cell이 전체 기억을 담당하고 Cell은 여전히 하나의 행렬이다.
+-> 따라서 기억을 문맥 전체에서 단어별 기억을 선별하는 방법이 Attention이다.
+- Attention은 '디코더'가 생성할 때 사용하는 방법이다.
+- 입력 시퀀스(스텝) 중 무엇이 중요할지 판단한다.
+- 다른 점은 LSTM만 있을 때는 디코더가 받는 Cell State 및 Hidden State는 하나씩이지만, Attention 사용 시 디코더는 이전 입력 스텝 하나하나에 접근 가능해진다.
+- 즉, 디코더가 받은 Hidden에서 입력 스텝 중 어디가 영향력이 큰지 추론하는 방법이다.
+
+인코더와 디코더를 연결하는 방법
+1. Dot Product : 디코더 hidden state, 인코더 hidden state를 곱한다.
+2. Bilinear(Luong attention) : 1번에 별도 가중치 W 추가
+3. Multi-layer NN(Bahdanau Attention) : 2번에서 추가 W2 추가 및 인코더 디코더 계산 결과에 tanh 함수 추가하고 다시 W2와 곱한다.
+
+그렇게 구한 값들에 다시 Softmax를 통과시킨다. 그 값에 다시 각 인코더 hidden 값을 곱한다
+-> 그러면 나오는 값이 Attention에서 사용되는 인코더 Attention 값이다.
+
+Transformer : Attention 메커니즘을 가용하고, 순환 신경망을 제거한 신경망 구조
+-> 순환 신경망과는 다르게 병렬로 훈련시킬 수 있다.

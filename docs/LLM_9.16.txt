@@ -1,0 +1,32 @@
+BoW : 사전 구성한 어휘 사전에서 입력 문장에 등장한 토큰의 횟수를 1차원 벡터로 변환하는 방법
+W2V : 사전 설정한 속성의 수로 단어를 표현하는 방법
+
+Token embedding : Transformer의 기본 입력
+word embedding : 단어의 의미 표현, W2V, 단어 유사도
+sentance embedding : 문장 유사도(평점 및 리뷰 분석) 및 검색
+Document Embedding : RAG
+
+Attention : W2V에서 같은 형태의 토큰이 하나의 벡터만을 부여받아 다양한 의미를 담기 어려웠다.
+- 하지만 실세계에서 같은 단어라고 하더라도 Context에 의해 다른 의미를 가지는 경우는 허다하며 임베딩 또한 그 속성을지녀야 한다. 근처에 같이 등장한 다른 토큰에 의해 해당 토큰의 의미가 결정된다.
+- RNN(순환신경망) : 입력 문장을 인코딩하는 것과 출력을 문장으로 디코딩 하는 두 지점에서 사용된다.
+
+RNN은 자기회귀적이다.
+- I love llamas를 네덜란드어로 번역하는 예시 사진
+- I love llamas -> I love llamas + Ik -> I love llamas Ik + hou 같이 이전 시퀀스의 출력이 다음 시퀀스의 입력으로 추가된다.
+- RNN 구조 설명 이미지 : x -U> h -V> o -softmax> y hat
+- h1 = tanh(b+Wh0+Ux1)
+- 각 단계의 끝은 y hat이지만, 다음 시퀀스에 영향을 주는 요소는 중간 생성되는 hn 이다. <- Forward Propagation
+- y hat이 나오면 Cross-Entropy를 통해 오차를 구한다, 이후 오차에 대해 Back Propagation이 진행된다. <- 바뀌는 가중치는 V,W,U
+- 각각의 값에 대해 가중치 -= 학습률 * 미분(Loss/가중치) 과정을 통해 업데이트한다. <-  학습률 * 미분(Loss/가중치)는 학습이 진행됨에 따라 줄어드는(또는 줄어들어야 하는) 값이다.
+- Back Propagation 첫 단계에서 Loss를 구한 뒤(MAE 혹은 Cross-Entropy), L(loss)에 대해 해당하는 가중치들을 편미분(미분 변수가 2개 이상인 미분, 하나일 시 정미분)하여 L에 대한 각 가중치의 영향력을 구하고 학습률만큼 각 가중치를 변화시킨다. 미분은 방정식의 변화량을 구하는 것이다. 방정식의 변화량이 0이 되면, 해당 방정식의 최적해를 구한 것이고, 가중치 또한 최적화된 것이다.
+
+RNN에서 입력이 길어지면 초기 입력의 영향력이 입력의 길이가 길어지면서 최소화된다. 모델이 초기 입력에 대해 망각한다.
+-> 모든 정보를 긴 컨텍스트에서 잃지 않을 수는 없다. 하지만 컨텍스트 중 중요한 것에는 다른 컨텍스트보다 더 큰 가중치를 주어, 모델이 잊지 않도록 한다 -> Attention -> 현 시퀀스에서 가장 영향력이 높아야 할 이전 시퀀스를 찾아야 한다. -> 어떻게 유사도를 구할 것인가?
+
+벡터의 유사성을 계산하는 방법
+1. Dot Product
+2. Luong attention : Bilinear
+3. Bahdanau attention : Multi-layer NN
+
+모델 발전 경로
+RNN -> LSTM -> Transformer

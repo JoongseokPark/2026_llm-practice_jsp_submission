@@ -1,0 +1,26 @@
+긴 입력에 대해 LSTM 단독으로는 여전히 하나의 cell state와 hidden state 값 만으로는 정보 유실이 여전히 있음
+
+Transformer는 Attention과 무엇이 다른가?
+
+Attention is all you need 논문
+1. 기존 시퀀스 변환 모델은 인코더와 디코더를 포함한 복잡한 RNN 혹은 CNN을 기반으로 한다. 우수한 모델은 Attention을 사용한다.
+2. RNN과 CNN을 완전히 제거하고, 오직 Attention 메커니즘만을 기반으로 하는 새 단순한 신경망 구조인 Transformer를 제안한다.
+3. 기계번역 작업 실험 결과 Transformer는 더 우수했다. 병렬 처리가 유용하고, 학습에 필요한 시간도 단축되었다.
+4. WMT 2014 과제에서 앙상블 모델 등 기존 모델보다 향상된 결과를 보였고 또한 적은 학습 비용을 사용했다.
+
+Self-Attention : Transformer에서 사용하는 Attention, LSTM에서 사용했던 Attention과 다르다.
+- 구글 검색 결과 : 내부 단어들이 서로 어떤 관계에 있는지 파악하여 단어별 중요도를 계산함.
+-> QKV 벡터 생성
+-> Attention score 계산
+-> 이 메커니즘이 병렬 계산을 가능하게 함.
+
+Transformer는 인코더 블록과 디코더 블록을 쌓은 것이다.
+
+인코더 블록
+- Self-attention + feed forward network
+-> Self-attention = 입력문장 안에서의 단어간의 관계성을 파악한다. Attention(Q,K,V) = ...
+-> Feed-forward network에서는 정보가 앞으로만 가고 이전 입력에 대한 Hidden state 및 cell state가 없다.
+
+디코더 블록
+- Masked Self Attention + Encoder Attention + Feed-Forward network
+-> Masked self Attention : 디코더 단계에서 각 토큰 계산 시 해당 토큰보다 미래 시점의 토큰을 차단하는 방법
